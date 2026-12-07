@@ -14,6 +14,9 @@ GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
 USERNAME = os.getenv('GITHUB_ACTOR')
 
 GITHUB_SEARCH_LIMIT = 1000
+
+EXCLUDED_REPOS = {'glpi-network/features-request'}
+EXCLUDED_REPOS_QUERY = ''.join(f'+-repo:{repo}' for repo in sorted(EXCLUDED_REPOS))
 MAX_RETRIES = 3
 
 headers = {"Authorization": f"token {GITHUB_TOKEN}"}

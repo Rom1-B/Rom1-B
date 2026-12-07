@@ -9,6 +9,8 @@ from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from stats_common import (
+    EXCLUDED_REPOS,
+    EXCLUDED_REPOS_QUERY,
     GITHUB_SEARCH_LIMIT,
     USERNAME,
     build_daily_counts,
@@ -27,7 +29,7 @@ def collect_reviewed_prs() -> list[tuple[str, int]]:
     while True:
         search_url = (
             f"https://api.github.com/search/issues"
-            f"?q=is:pr+reviewed-by:{USERNAME}&sort=updated&order=desc&per_page=100&page={page}"
+            f"?q=is:pr+reviewed-by:{USERNAME}{EXCLUDED_REPOS_QUERY}&sort=updated&order=desc&per_page=100&page={page}"
         )
         data = fetch_with_retry(search_url)
         if not data:
@@ -39,7 +41,8 @@ def collect_reviewed_prs() -> list[tuple[str, int]]:
 
         for item in items:
             repo_full_name = item['repository_url'].removeprefix('https://api.github.com/repos/')
-            prs.append((repo_full_name, item['number']))
+            if repo_full_name not in EXCLUDED_REPOS:
+                prs.append((repo_full_name, item['number']))
 
         total_items = data.get('total_count', 0)
         if len(prs) >= GITHUB_SEARCH_LIMIT or page * 100 >= total_items:

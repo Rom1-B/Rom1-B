@@ -6,6 +6,8 @@ import argparse
 from datetime import datetime, timedelta, timezone
 
 from stats_common import (
+    EXCLUDED_REPOS,
+    EXCLUDED_REPOS_QUERY,
     GITHUB_SEARCH_LIMIT,
     USERNAME,
     build_daily_counts,
@@ -22,7 +24,7 @@ def collect_created_prs() -> list[str]:
     while True:
         search_url = (
             f"https://api.github.com/search/issues"
-            f"?q=is:pr+author:{USERNAME}&sort=created&order=desc&per_page=100&page={page}"
+            f"?q=is:pr+author:{USERNAME}{EXCLUDED_REPOS_QUERY}&sort=created&order=desc&per_page=100&page={page}"
         )
         data = fetch_with_retry(search_url)
         if not data:
@@ -32,7 +34,11 @@ def collect_created_prs() -> list[str]:
         if not items:
             break
 
-        dates.extend(item['created_at'][:10] for item in items)
+        dates.extend(
+            item['created_at'][:10]
+            for item in items
+            if item['repository_url'].removeprefix('https://api.github.com/repos/') not in EXCLUDED_REPOS
+        )
 
         total_items = data.get('total_count', 0)
         if len(dates) >= GITHUB_SEARCH_LIMIT or page * 100 >= total_items:

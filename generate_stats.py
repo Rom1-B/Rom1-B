@@ -6,7 +6,13 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 
-from stats_common import GITHUB_SEARCH_LIMIT, USERNAME, fetch_with_retry
+from stats_common import (
+    EXCLUDED_REPOS,
+    EXCLUDED_REPOS_QUERY,
+    GITHUB_SEARCH_LIMIT,
+    USERNAME,
+    fetch_with_retry,
+)
 
 MAX_WORKERS = 10
 
@@ -110,7 +116,7 @@ def process_commit(commit_url: str, repo_full_name: str) -> tuple[dict[str, int]
     return dict(langs), commit_date
 
 
-search_query = f"author:{USERNAME}"
+search_query = f"author:{USERNAME}{EXCLUDED_REPOS_QUERY}"
 
 print(f"Searching last {GITHUB_SEARCH_LIMIT} commits...")
 
@@ -134,8 +140,9 @@ while True:
         break
 
     commits_info.extend(
-        (commit['url'], commit.get('repository', {}).get('full_name', ''))
+        (commit['url'], repo)
         for commit in commits
+        if (repo := commit.get('repository', {}).get('full_name', '')) not in EXCLUDED_REPOS
     )
     total_items = data.get('total_count', 0)
 
