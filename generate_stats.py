@@ -1,6 +1,7 @@
 # Scans the last 1000 commits authored by USERNAME via the GitHub Search API,
-# then fetches each commit's file list concurrently and sums `additions` per
-# file extension. The result is rendered as a segmented bar chart in languages.svg.
+# then fetches each new commit's file list concurrently and sums `additions` per
+# file extension. Only commits since the previous run are searched; older ones
+# come from cache/commits.json. Rendered as a segmented bar chart in languages.svg.
 
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -11,7 +12,11 @@ from stats_common import (
     EXCLUDED_REPOS_QUERY,
     GITHUB_SEARCH_LIMIT,
     USERNAME,
-    fetch_with_retry,
+    fetch_json,
+    load_cache,
+    save_cache,
+    search_all,
+    utc_now,
 )
 
 MAX_WORKERS = 10
@@ -88,10 +93,8 @@ FALLBACK_COLORS = [
 ]
 
 
-def process_commit(commit_url: str, repo_full_name: str) -> tuple[dict[str, int], datetime | None]:
-    data = fetch_with_retry(commit_url)
-    if data is None:
-        return {}, None
+def process_commit(commit_url: str, repo_full_name: str) -> dict[str, int]:
+    data = fetch_json(commit_url)
 
     langs: dict[str, int] = defaultdict(int)
     for file in data.get('files', []):
@@ -106,71 +109,46 @@ def process_commit(commit_url: str, repo_full_name: str) -> tuple[dict[str, int]
                 langs[lang] += file.get('additions', 0)
                 break
 
-    date_str = data.get('commit', {}).get('author', {}).get('date')
-    commit_date: datetime | None = None
-    if date_str:
-        commit_date = datetime.fromisoformat(
-            date_str.replace('Z', '+00:00')
-        ).replace(tzinfo=None)
-
-    return dict(langs), commit_date
+    return dict(langs)
 
 
-search_query = f"author:{USERNAME}{EXCLUDED_REPOS_QUERY}"
+run_started = utc_now()
+# Cached per-commit additions are already filtered, so changing LANGUAGE_MAP,
+# IGNORED_FILES or MD_EXCLUDED_REPO requires deleting cache/commits.json.
+commits, since = load_cache('commits')
+since_query = f"+committer-date:>={since}" if since else ''
 
 print(f"Searching last {GITHUB_SEARCH_LIMIT} commits...")
+new_commits = {
+    commit['url']: (repo, commit['commit']['committer']['date'])
+    for commit in search_all('commits', f"author:{USERNAME}{EXCLUDED_REPOS_QUERY}{since_query}", 'committer-date')
+    if (repo := commit.get('repository', {}).get('full_name', '')) not in EXCLUDED_REPOS
+    and commit['url'] not in commits
+}
+print(f"  [{len(new_commits)} new commits, fetching details...]")
 
-languages: dict[str, int] = defaultdict(int)
-page = 1
-total_commits = 0
-commits_info: list[tuple[str, str]] = []
-
-# Collect all commit URLs first
-while True:
-    search_url = (
-        f"https://api.github.com/search/commits"
-        f"?q={search_query}&sort=committer-date&order=desc&per_page=100&page={page}"
-    )
-    data = fetch_with_retry(search_url)
-    if data is None:
-        break
-
-    commits = data.get('items', [])
-    if not commits:
-        break
-
-    commits_info.extend(
-        (commit['url'], repo)
-        for commit in commits
-        if (repo := commit.get('repository', {}).get('full_name', '')) not in EXCLUDED_REPOS
-    )
-    total_items = data.get('total_count', 0)
-
-    if len(commits_info) >= GITHUB_SEARCH_LIMIT or page * 100 >= total_items:
-        if len(commits_info) >= GITHUB_SEARCH_LIMIT:
-            print(f"  [GitHub Search API limit reached at {GITHUB_SEARCH_LIMIT} commits]")
-        break
-
-    page += 1
-
-commits_info = commits_info[:GITHUB_SEARCH_LIMIT]
-
-# Fetch commit details concurrently
 with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
     futures = {
-        executor.submit(process_commit, url, repo): (url, repo)
-        for url, repo in commits_info
+        executor.submit(process_commit, url, repo): (url, date)
+        for url, (repo, date) in new_commits.items()
     }
-    for future in as_completed(futures):
-        langs, _ = future.result()
-        for lang, count in langs.items():
-            languages[lang] += count
-        total_commits += 1
-        if total_commits % 100 == 0:
-            print(f"  [{total_commits} commits processed]")
+    for i, future in enumerate(as_completed(futures), start=1):
+        url, date = futures[future]
+        commits[url] = {'date': date, 'langs': future.result()}
+        if i % 100 == 0:
+            print(f"  [{i} commits processed]")
 
-# Commits are sorted desc by date, so the last one is the oldest
-_, oldest_commit_date = process_commit(*commits_info[-1]) if commits_info else ({}, None)
+# Keep the newest GITHUB_SEARCH_LIMIT commits, matching the original "last 1000 commits" window
+commits = dict(
+    sorted(commits.items(), key=lambda kv: (kv[1]['date'], kv[0]), reverse=True)[:GITHUB_SEARCH_LIMIT]
+)
+
+languages: dict[str, int] = defaultdict(int)
+for commit in commits.values():
+    for lang, count in commit['langs'].items():
+        languages[lang] += count
+total_commits = len(commits)
+oldest_commit_date = min((c['date'][:10] for c in commits.values()), default=None)
 
 print(f"✓ {total_commits} commits analyzed")
 print(f"✓ {sum(languages.values())} lines of code added")
@@ -183,7 +161,7 @@ sorted_langs = [
 ]
 
 if oldest_commit_date is not None:
-    period_label = f"Last {total_commits} commits · since {oldest_commit_date.strftime('%Y-%m-%d')}"
+    period_label = f"Last {total_commits} commits · since {oldest_commit_date}"
 else:
     period_label = f"Last {total_commits} commits"
 
@@ -325,6 +303,7 @@ svg_content = generate_svg(sorted_langs, total_lines, period_label, updated_at)
 
 with open("languages.svg", "w") as f:
     f.write(svg_content)
+save_cache('commits', commits, run_started)
 
 print("✓ languages.svg generated")
 print(f"\nTop languages ({period_label}):")

@@ -1,12 +1,12 @@
-# Shared building blocks for the stats scripts: retrying HTTP fetch (all
-# scripts), plus daily/weekly bucketing and SVG rendering for the weekly-bar-chart
-# scripts (review_stats.py, pr_stats.py).
+# Shared building blocks for the stats scripts: HTTP fetch, paginated search and
+# incremental JSON cache (all scripts), plus daily/weekly bucketing and SVG
+# rendering for the weekly-bar-chart scripts (review_stats.py, pr_stats.py).
 
+import json
 import os
 import sys
-import time
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -17,39 +17,67 @@ GITHUB_SEARCH_LIMIT = 1000
 
 EXCLUDED_REPOS = {'glpi-network/features-request'}
 EXCLUDED_REPOS_QUERY = ''.join(f'+-repo:{repo}' for repo in sorted(EXCLUDED_REPOS))
-MAX_RETRIES = 3
+
+# Each script only searches for what changed since its previous run; the
+# overlap absorbs search index lag. Delete a cache file to force a full rebuild.
+CACHE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cache')
+CACHE_OVERLAP = timedelta(days=1)
+# Weekly charts cover one year; older cache entries are dropped.
+RETENTION = timedelta(days=366)
 
 headers = {"Authorization": f"token {GITHUB_TOKEN}"}
 
 
-def rate_limit_wait(response: requests.Response, attempt: int) -> int | None:
-    """Returns seconds to wait before retrying, or None if the error is not a rate limit."""
-    if 'Retry-After' in response.headers:
-        return int(response.headers['Retry-After'])
-    if response.headers.get('X-RateLimit-Remaining') == '0':
-        return max(1, int(response.headers['X-RateLimit-Reset']) - int(time.time()))
-    if response.status_code in (429, 503):
-        return 2 ** attempt
-    return None
+def fetch_json(url: str) -> dict | list:
+    """Exits on any non-200 response so the workflow step fails and no partial SVG gets committed."""
+    response = requests.get(url, headers=headers, timeout=30)
+    if response.status_code != 200:
+        print(f"::error title=GitHub API::HTTP {response.status_code} for {url}: {response.text[:200]}")
+        sys.exit(1)
+    return response.json()
 
 
-def fetch_with_retry(url: str) -> dict | list | None:
-    for attempt in range(MAX_RETRIES):
-        response = requests.get(url, headers=headers)
-        if response.status_code == 200:
-            return response.json()
-        if response.status_code == 401:
-            print("::error title=GitHub API::HTTP 401, PERSONAL_TOKEN is invalid or expired")
-            sys.exit(1)
-        wait = rate_limit_wait(response, attempt)
-        if wait is not None:
-            print(f"  [Rate limited, retrying in {wait}s...]")
-            time.sleep(wait)
-            continue
-        print(f"::warning title=GitHub API::HTTP {response.status_code} for {url}")
-        return None
-    print(f"::warning title=GitHub API::Giving up after {MAX_RETRIES} retries: {url}")
-    return None
+def search_all(endpoint: str, query: str, sort: str) -> list[dict]:
+    """Returns up to GITHUB_SEARCH_LIMIT items of a Search API query, newest first."""
+    items: list[dict] = []
+    page = 1
+    while len(items) < GITHUB_SEARCH_LIMIT:
+        data = fetch_json(
+            f"https://api.github.com/search/{endpoint}"
+            f"?q={query}&sort={sort}&order=desc&per_page=100&page={page}"
+        )
+        page_items = data.get('items', [])
+        items.extend(page_items)
+        if not page_items or page * 100 >= data.get('total_count', 0):
+            break
+        page += 1
+    if len(items) >= GITHUB_SEARCH_LIMIT:
+        print(f"  [GitHub Search API limit reached at {GITHUB_SEARCH_LIMIT} results]")
+    return items[:GITHUB_SEARCH_LIMIT]
+
+
+def load_cache(name: str) -> tuple[dict, str]:
+    """Returns cached items and the YYYY-MM-DD lower bound for the next search ('' on first run)."""
+    path = os.path.join(CACHE_DIR, f'{name}.json')
+    if not os.path.exists(path):
+        print(f"  [No {name} cache, full fetch]")
+        return {}, ''
+    with open(path) as f:
+        cache = json.load(f)
+    since = (datetime.fromisoformat(cache['last_run']) - CACHE_OVERLAP).date().isoformat()
+    print(f"  [{len(cache['items'])} cached {name}, searching since {since}]")
+    return cache['items'], since
+
+
+def save_cache(name: str, items: dict, run_started: datetime) -> None:
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    with open(os.path.join(CACHE_DIR, f'{name}.json'), 'w') as f:
+        json.dump({'last_run': run_started.isoformat(timespec='seconds'), 'items': items}, f, indent=0, sort_keys=True)
+        f.write('\n')
+
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 def build_daily_counts(dates: list[str], from_dt: datetime, to_dt: datetime) -> list[tuple[str, int]]:

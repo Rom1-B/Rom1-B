@@ -1,83 +1,60 @@
-# Finds every PR reviewed by USERNAME via the GitHub Search API, then fetches
-# each PR's review list concurrently to count actual review submissions (not
+# Finds PRs reviewed by USERNAME via the GitHub Search API, then fetches each
+# PR's review list concurrently to count actual review submissions (not
 # deduplicated per PR, unlike GitHub's contribution graph), bucketed by ISO
-# week. Renders a bar chart in reviews_by_week.svg.
+# week. Only PRs updated since the previous run are searched; older reviews come
+# from cache/reviews.json. Renders a bar chart in reviews_by_week.svg.
 
 import argparse
-from datetime import datetime, timedelta, timezone
-
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
 
 from stats_common import (
     EXCLUDED_REPOS,
     EXCLUDED_REPOS_QUERY,
-    GITHUB_SEARCH_LIMIT,
+    RETENTION,
     USERNAME,
     build_daily_counts,
     build_weekly_counts,
-    fetch_with_retry,
+    fetch_json,
     generate_svg,
+    load_cache,
+    save_cache,
+    search_all,
+    utc_now,
 )
 
 MAX_WORKERS = 10
 
 
-def collect_reviewed_prs() -> list[tuple[str, int]]:
-    """Returns repo full names paired with PR numbers reviewed by USERNAME."""
-    prs: list[tuple[str, int]] = []
-    page = 1
-    while True:
-        search_url = (
-            f"https://api.github.com/search/issues"
-            f"?q=is:pr+reviewed-by:{USERNAME}{EXCLUDED_REPOS_QUERY}&sort=updated&order=desc&per_page=100&page={page}"
-        )
-        data = fetch_with_retry(search_url)
-        if not data:
-            break
-
-        items = data.get('items', [])
-        if not items:
-            break
-
-        for item in items:
-            repo_full_name = item['repository_url'].removeprefix('https://api.github.com/repos/')
-            if repo_full_name not in EXCLUDED_REPOS:
-                prs.append((repo_full_name, item['number']))
-
-        total_items = data.get('total_count', 0)
-        if len(prs) >= GITHUB_SEARCH_LIMIT or page * 100 >= total_items:
-            if len(prs) >= GITHUB_SEARCH_LIMIT:
-                print(f"  [GitHub Search API limit reached at {GITHUB_SEARCH_LIMIT} PRs]")
-            break
-        page += 1
-
-    return prs[:GITHUB_SEARCH_LIMIT]
-
-
-def process_pr(repo_full_name: str, number: int) -> list[str]:
-    reviews = fetch_with_retry(f"https://api.github.com/repos/{repo_full_name}/pulls/{number}/reviews?per_page=100")
-    if not reviews:
-        return []
-    return [
-        review['submitted_at'][:10]
+def process_pr(pr_url: str) -> dict[str, str]:
+    reviews = fetch_json(f"{pr_url}/reviews?per_page=100")
+    return {
+        str(review['id']): review['submitted_at'][:10]
         for review in reviews
         if review.get('user', {}).get('login') == USERNAME and review.get('submitted_at')
+    }
+
+
+def fetch_reviews(run_started: datetime) -> dict[str, str]:
+    """Returns submitted_at dates (YYYY-MM-DD) of reviews by USERNAME, keyed by review id."""
+    reviews, since = load_cache('reviews')
+    since_query = f"+updated:>={since}" if since else ''
+    pr_urls = [
+        item['pull_request']['url']
+        for item in search_all('issues', f"is:pr+reviewed-by:{USERNAME}{EXCLUDED_REPOS_QUERY}{since_query}", 'updated')
+        if item['repository_url'].removeprefix('https://api.github.com/repos/') not in EXCLUDED_REPOS
     ]
+    print(f"  [{len(pr_urls)} reviewed PRs found, fetching review details...]")
 
-
-def fetch_reviews() -> list[str]:
-    prs = collect_reviewed_prs()
-    print(f"  [{len(prs)} reviewed PRs found, fetching review details...]")
-
-    dates: list[str] = []
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = [executor.submit(process_pr, repo, number) for repo, number in prs]
+        futures = [executor.submit(process_pr, url) for url in pr_urls]
         for i, future in enumerate(as_completed(futures), start=1):
-            dates.extend(future.result())
+            reviews.update(future.result())
             if i % 100 == 0:
                 print(f"  [{i} PRs processed]")
 
-    return dates
+    cutoff = (run_started - RETENTION).date().isoformat()
+    return {review_id: date for review_id, date in reviews.items() if date >= cutoff}
 
 
 def main() -> None:
@@ -95,7 +72,9 @@ def main() -> None:
     )
 
     print(f"Fetching PR reviews for {USERNAME} from {from_dt.date()} to {to_dt.date()}...")
-    dates = fetch_reviews()
+    run_started = utc_now()
+    reviews = fetch_reviews(run_started)
+    dates = list(reviews.values())
     daily = build_daily_counts(dates, from_dt, to_dt)
     weekly = build_weekly_counts(daily)
     total = sum(count for _, count in daily)
@@ -106,6 +85,7 @@ def main() -> None:
 
     with open(args.output, "w") as f:
         f.write(svg_content)
+    save_cache('reviews', reviews, run_started)
 
     print(f"✓ {total} reviews found")
     print(f"✓ {args.output} generated")

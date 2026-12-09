@@ -1,6 +1,7 @@
 # Finds every PR authored by USERNAME via the GitHub Search API, bucketed by
-# ISO week using each PR's created_at date (single search call, no per-PR
-# fetch needed). Renders a bar chart in prs_by_week.svg.
+# ISO week using each PR's created_at date (no per-PR fetch needed). Only PRs
+# created since the previous run are searched; older ones come from
+# cache/prs.json. Renders a bar chart in prs_by_week.svg.
 
 import argparse
 from datetime import datetime, timedelta, timezone
@@ -8,46 +9,27 @@ from datetime import datetime, timedelta, timezone
 from stats_common import (
     EXCLUDED_REPOS,
     EXCLUDED_REPOS_QUERY,
-    GITHUB_SEARCH_LIMIT,
+    RETENTION,
     USERNAME,
     build_daily_counts,
     build_weekly_counts,
-    fetch_with_retry,
     generate_svg,
+    load_cache,
+    save_cache,
+    search_all,
+    utc_now,
 )
 
 
-def collect_created_prs() -> list[str]:
-    """Returns created_at dates (YYYY-MM-DD) of PRs authored by USERNAME."""
-    dates: list[str] = []
-    page = 1
-    while True:
-        search_url = (
-            f"https://api.github.com/search/issues"
-            f"?q=is:pr+author:{USERNAME}{EXCLUDED_REPOS_QUERY}&sort=created&order=desc&per_page=100&page={page}"
-        )
-        data = fetch_with_retry(search_url)
-        if not data:
-            break
-
-        items = data.get('items', [])
-        if not items:
-            break
-
-        dates.extend(
-            item['created_at'][:10]
-            for item in items
-            if item['repository_url'].removeprefix('https://api.github.com/repos/') not in EXCLUDED_REPOS
-        )
-
-        total_items = data.get('total_count', 0)
-        if len(dates) >= GITHUB_SEARCH_LIMIT or page * 100 >= total_items:
-            if len(dates) >= GITHUB_SEARCH_LIMIT:
-                print(f"  [GitHub Search API limit reached at {GITHUB_SEARCH_LIMIT} PRs]")
-            break
-        page += 1
-
-    return dates[:GITHUB_SEARCH_LIMIT]
+def collect_created_prs(run_started: datetime) -> dict[str, str]:
+    """Returns created_at dates (YYYY-MM-DD) of PRs authored by USERNAME, keyed by API URL."""
+    prs, since = load_cache('prs')
+    since_query = f"+created:>={since}" if since else ''
+    for item in search_all('issues', f"is:pr+author:{USERNAME}{EXCLUDED_REPOS_QUERY}{since_query}", 'created'):
+        if item['repository_url'].removeprefix('https://api.github.com/repos/') not in EXCLUDED_REPOS:
+            prs[item['url']] = item['created_at'][:10]
+    cutoff = (run_started - RETENTION).date().isoformat()
+    return {url: date for url, date in prs.items() if date >= cutoff}
 
 
 def main() -> None:
@@ -65,7 +47,9 @@ def main() -> None:
     )
 
     print(f"Fetching PRs created by {USERNAME} from {from_dt.date()} to {to_dt.date()}...")
-    dates = collect_created_prs()
+    run_started = utc_now()
+    prs = collect_created_prs(run_started)
+    dates = list(prs.values())
     daily = build_daily_counts(dates, from_dt, to_dt)
     weekly = build_weekly_counts(daily)
     total = sum(count for _, count in daily)
@@ -76,6 +60,7 @@ def main() -> None:
 
     with open(args.output, "w") as f:
         f.write(svg_content)
+    save_cache('prs', prs, run_started)
 
     print(f"✓ {total} PRs found")
     print(f"✓ {args.output} generated")
