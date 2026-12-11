@@ -13,8 +13,8 @@
 <rect class="bg" width="500" height="242" rx="12" fill="#ffffff" stroke="#e1e4e8" stroke-width="1"/>
 <text x="24" y="30" font-family="'Segoe UI',system-ui,sans-serif" font-size="13" font-weight="500" fill="#57606a" class="title">📊 GitHub Stats · Last 1000 commits · since 2026-07-30</text>
 <rect class="track" x="24" y="52" width="452" height="10" rx="5" fill="#eaeef2"/>
-<rect x="24" y="52" width="131" height="10" rx="5" fill="#4F5D95"/><rect x="29" y="52" width="126" height="10" fill="#4F5D95"/>
-<rect x="157" y="52" width="71" height="10" fill="#F1E05A"/>
+<rect x="24" y="52" width="130" height="10" rx="5" fill="#4F5D95"/><rect x="29" y="52" width="125" height="10" fill="#4F5D95"/>
+<rect x="156" y="52" width="72" height="10" fill="#F1E05A"/>
 <rect x="230" y="52" width="67" height="10" fill="#00ADD8"/>
 <rect x="299" y="52" width="63" height="10" fill="#3572A5"/>
 <rect x="364" y="52" width="45" height="10" fill="#292929"/>
@@ -28,7 +28,7 @@
 <rect x="497" y="52" width="2" height="10" rx="5" fill="#E38C00"/>
 <circle cx="29" cy="90" r="4" fill="#4F5D95"/>
 <text x="38" y="95" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#24292f" class="legend-name">PHP</text>
-<text x="166" y="95" text-anchor="end" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#57606a" class="legend-pct">29.0%</text>
+<text x="166" y="95" text-anchor="end" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#57606a" class="legend-pct">28.9%</text>
 <circle cx="179" cy="90" r="4" fill="#F1E05A"/>
 <text x="188" y="95" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#24292f" class="legend-name">JavaScript</text>
 <text x="316" y="95" text-anchor="end" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#57606a" class="legend-pct">15.8%</text>
@@ -43,7 +43,7 @@
 <text x="316" y="119" text-anchor="end" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#57606a" class="legend-pct">10.0%</text>
 <circle cx="329" cy="114" r="4" fill="#CB171E"/>
 <text x="338" y="119" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#24292f" class="legend-name">YAML</text>
-<text x="466" y="119" text-anchor="end" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#57606a" class="legend-pct">3.9%</text>
+<text x="466" y="119" text-anchor="end" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#57606a" class="legend-pct">4.0%</text>
 <circle cx="29" cy="138" r="4" fill="#083FA1"/>
 <text x="38" y="143" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#24292f" class="legend-name">Markdown</text>
 <text x="166" y="143" text-anchor="end" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#57606a" class="legend-pct">3.9%</text>
@@ -65,5 +65,5 @@
 <circle cx="29" cy="186" r="4" fill="#E38C00"/>
 <text x="38" y="191" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#24292f" class="legend-name">SQL</text>
 <text x="166" y="191" text-anchor="end" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#57606a" class="legend-pct">0.4%</text>
-<text x="24" y="220" font-family="'Segoe UI',system-ui,sans-serif" font-size="11" fill="#8c959f" class="footer">Updated 2026-12-10 11:45 UTC</text>
+<text x="24" y="220" font-family="'Segoe UI',system-ui,sans-serif" font-size="11" fill="#8c959f" class="footer">Updated 2026-12-11 12:29 UTC</text>
 </svg>

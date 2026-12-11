@@ -486,7 +486,7 @@
 "https://api.github.com/repos/glpi-project/glpi/issues/26654": "2026-12-09",
 "https://api.github.com/repos/glpi-project/glpi/issues/26661": "2026-12-09",
 "https://api.github.com/repos/glpi-project/glpi/issues/26682": "2026-12-10",
-"https://api.github.com/repos/glpi-project/plugin-ci-workflows/issues/48": "2025-12-09",
+"https://api.github.com/repos/glpi-project/glpi/issues/26695": "2026-12-10",
 "https://api.github.com/repos/glpi-project/plugin-ci-workflows/issues/53": "2026-01-06",
 "https://api.github.com/repos/glpi-project/plugin-ci-workflows/issues/55": "2026-05-13",
 "https://api.github.com/repos/glpi-project/plugin-ci-workflows/issues/56": "2026-05-15",
@@ -595,7 +595,6 @@
 "https://api.github.com/repos/pluginsGLPI/empty/issues/63": "2026-08-04",
 "https://api.github.com/repos/pluginsGLPI/empty/issues/66": "2026-09-25",
 "https://api.github.com/repos/pluginsGLPI/empty/issues/70": "2026-11-23",
-"https://api.github.com/repos/pluginsGLPI/escalade/issues/413": "2025-12-09",
 "https://api.github.com/repos/pluginsGLPI/escalade/issues/418": "2026-01-14",
 "https://api.github.com/repos/pluginsGLPI/escalade/issues/422": "2026-01-23",
 "https://api.github.com/repos/pluginsGLPI/escalade/issues/430": "2026-02-04",
@@ -849,5 +848,5 @@
 "https://api.github.com/repos/pluginsGLPI/useditemsexport/issues/156": "2026-10-23",
 "https://api.github.com/repos/pluginsGLPI/useditemsexport/issues/163": "2026-11-13"
 },
-"last_run": "2026-12-10T11:45:45"
+"last_run": "2026-12-11T12:29:48"
 }
