@@ -221,7 +221,6 @@
 "https://api.github.com/repos/glpi-network/oauthsso/issues/96": "2026-07-28",
 "https://api.github.com/repos/glpi-network/oauthsso/issues/97": "2026-08-04",
 "https://api.github.com/repos/glpi-network/oauthsso/issues/98": "2026-08-18",
-"https://api.github.com/repos/glpi-network/powerdns/issues/13": "2025-12-10",
 "https://api.github.com/repos/glpi-network/powerdns/issues/14": "2026-01-19",
 "https://api.github.com/repos/glpi-network/powerdns/issues/15": "2026-01-19",
 "https://api.github.com/repos/glpi-network/powerdns/issues/16": "2026-02-06",
@@ -346,7 +345,6 @@
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/993": "2026-08-06",
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/994": "2026-08-06",
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/995": "2026-08-06",
-"https://api.github.com/repos/glpi-project/glpi/issues/22326": "2025-12-10",
 "https://api.github.com/repos/glpi-project/glpi/issues/22334": "2025-12-11",
 "https://api.github.com/repos/glpi-project/glpi/issues/22347": "2025-12-12",
 "https://api.github.com/repos/glpi-project/glpi/issues/22351": "2025-12-12",
@@ -848,5 +846,5 @@
 "https://api.github.com/repos/pluginsGLPI/useditemsexport/issues/156": "2026-10-23",
 "https://api.github.com/repos/pluginsGLPI/useditemsexport/issues/163": "2026-11-13"
 },
-"last_run": "2026-12-11T12:29:48"
+"last_run": "2026-12-12T12:39:46"
 }

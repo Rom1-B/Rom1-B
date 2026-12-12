@@ -174,20 +174,12 @@
 "date": "2026-11-16T09:00:01.000+01:00",
 "langs": {}
 },
-"https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/933b4ba429f0f721c7008d0ec740032ffbc420f6": {
-"date": "2026-07-30T12:00:02.000+02:00",
-"langs": {}
-},
 "https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/967027d0e2bdcb547166e3a674609b6d359060d1": {
 "date": "2026-08-20T08:00:01.000+02:00",
 "langs": {}
 },
 "https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/979406c9e27a6518b289d2cfd20d5e202030cfe3": {
 "date": "2026-11-27T14:00:01.000+01:00",
-"langs": {}
-},
-"https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/9a88bf7812c9e3fffc7392e9706e58d62570b04a": {
-"date": "2026-07-30T13:00:01.000+02:00",
 "langs": {}
 },
 "https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/9bc35c1301111e7a5fd8c7b4db86d61ec29221d7": {
@@ -798,6 +790,12 @@
 "JSON": 2
 }
 },
+"https://api.github.com/repos/Rom1-B/private/commits/7b4b669c92014041eae3cd53ae679bbb58ed2e2f": {
+"date": "2026-12-11T15:30:02.000+01:00",
+"langs": {
+"JSON": 2
+}
+},
 "https://api.github.com/repos/Rom1-B/private/commits/7dad04ccc5f5268b0f8f9b13ce8beacc36c59d7d": {
 "date": "2026-11-10T15:30:01.000+01:00",
 "langs": {
@@ -1147,6 +1145,13 @@
 "langs": {
 "JavaScript": 3,
 "Python": 1
+}
+},
+"https://api.github.com/repos/Rom1-B/solar-planner-scheduler/commits/0d6cda217f9ab398059af09754bc9b38f9bf8a6d": {
+"date": "2026-12-11T20:10:19.000+01:00",
+"langs": {
+"JSON": 1,
+"Python": 21
 }
 },
 "https://api.github.com/repos/Rom1-B/solar-planner-scheduler/commits/0e308d7b141ea86a696f2ae7d5bef7588957d28b": {
@@ -2996,13 +3001,6 @@
 "PHP": 1
 }
 },
-"https://api.github.com/repos/glpi-network/branding/commits/6d7776188c3527d7cc9904ab67881167fceddc8c": {
-"date": "2026-07-30T11:50:03.000+02:00",
-"langs": {
-"Markdown": 6,
-"PHP": 44
-}
-},
 "https://api.github.com/repos/glpi-network/branding/commits/8b20f52e2ced7fd2f2540f1cda0b6af33577aec6": {
 "date": "2026-10-05T13:39:43.000+02:00",
 "langs": {
@@ -3750,6 +3748,14 @@
 "Markdown": 3
 }
 },
+"https://api.github.com/repos/glpi-network/stk/commits/06a9787bf94240aac40325a0b0b103a3e44e5e6f": {
+"date": "2026-12-11T14:31:54.000+01:00",
+"langs": {
+"Go": 109,
+"JavaScript": 14,
+"Markdown": 2
+}
+},
 "https://api.github.com/repos/glpi-network/stk/commits/0c1fbbbf79a2911dc282795714d32c5527faea0d": {
 "date": "2026-10-19T09:29:32.000+02:00",
 "langs": {
@@ -3879,6 +3885,14 @@
 "langs": {
 "Go": 1,
 "Markdown": 1
+}
+},
+"https://api.github.com/repos/glpi-network/stk/commits/34665ccb38fc1b2963922cfca59bd1bf9796d166": {
+"date": "2026-12-11T16:10:58.000+01:00",
+"langs": {
+"Go": 168,
+"JavaScript": 19,
+"Markdown": 10
 }
 },
 "https://api.github.com/repos/glpi-network/stk/commits/3764c4be6a345dc93d9d9c260f458e0c2dc73e04": {
@@ -5533,14 +5547,6 @@
 "YAML": 48
 }
 },
-"https://api.github.com/repos/pluginsGLPI/centreon/commits/b03a418eda7453ff3206d610f486cecb60da9ceb": {
-"date": "2026-07-30T11:19:44.000+02:00",
-"langs": {
-"JSON": 3,
-"Markdown": 6,
-"PHP": 149
-}
-},
 "https://api.github.com/repos/pluginsGLPI/centreon/commits/cbf8e77feb14dbe28bf7534ea6949173d28ad10c": {
 "date": "2026-10-08T10:04:34.000+02:00",
 "langs": {}
@@ -6697,5 +6703,5 @@
 }
 }
 },
-"last_run": "2026-12-11T12:29:39"
+"last_run": "2026-12-12T12:39:40"
 }
