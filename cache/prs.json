@@ -345,7 +345,6 @@
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/993": "2026-08-06",
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/994": "2026-08-06",
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/995": "2026-08-06",
-"https://api.github.com/repos/glpi-project/glpi/issues/22334": "2025-12-11",
 "https://api.github.com/repos/glpi-project/glpi/issues/22347": "2025-12-12",
 "https://api.github.com/repos/glpi-project/glpi/issues/22351": "2025-12-12",
 "https://api.github.com/repos/glpi-project/glpi/issues/22408": "2025-12-17",
@@ -658,7 +657,6 @@
 "https://api.github.com/repos/pluginsGLPI/fields/issues/1388": "2026-12-04",
 "https://api.github.com/repos/pluginsGLPI/formcreator/issues/3635": "2026-02-26",
 "https://api.github.com/repos/pluginsGLPI/formcreator/issues/3642": "2026-04-09",
-"https://api.github.com/repos/pluginsGLPI/gantt/issues/174": "2025-12-11",
 "https://api.github.com/repos/pluginsGLPI/gantt/issues/178": "2025-12-22",
 "https://api.github.com/repos/pluginsGLPI/gantt/issues/186": "2026-01-12",
 "https://api.github.com/repos/pluginsGLPI/gantt/issues/187": "2026-01-12",
@@ -846,5 +844,5 @@
 "https://api.github.com/repos/pluginsGLPI/useditemsexport/issues/156": "2026-10-23",
 "https://api.github.com/repos/pluginsGLPI/useditemsexport/issues/163": "2026-11-13"
 },
-"last_run": "2026-12-12T12:39:46"
+"last_run": "2026-12-13T10:29:07"
 }
