@@ -56,7 +56,6 @@
 "https://api.github.com/repos/glpi-network/ansible/issues/138": "2026-11-13",
 "https://api.github.com/repos/glpi-network/approvalbymail/issues/112": "2026-11-13",
 "https://api.github.com/repos/glpi-network/approvalbymail/issues/122": "2026-12-04",
-"https://api.github.com/repos/glpi-network/approvalbymail/issues/39": "2025-12-15",
 "https://api.github.com/repos/glpi-network/approvalbymail/issues/40": "2025-12-23",
 "https://api.github.com/repos/glpi-network/approvalbymail/issues/41": "2025-12-23",
 "https://api.github.com/repos/glpi-network/approvalbymail/issues/42": "2025-12-23",
@@ -260,7 +259,6 @@
 "https://api.github.com/repos/glpi-network/semaphore/issues/6": "2026-08-19",
 "https://api.github.com/repos/glpi-network/semaphore/issues/7": "2026-10-08",
 "https://api.github.com/repos/glpi-network/services/issues/1156": "2026-05-22",
-"https://api.github.com/repos/glpi-network/splitcat/issues/25": "2025-12-15",
 "https://api.github.com/repos/glpi-network/splitcat/issues/26": "2025-12-19",
 "https://api.github.com/repos/glpi-network/splitcat/issues/28": "2026-04-02",
 "https://api.github.com/repos/glpi-network/splitcat/issues/29": "2026-04-03",
@@ -487,6 +485,7 @@
 "https://api.github.com/repos/glpi-project/glpi/issues/26716": "2026-12-14",
 "https://api.github.com/repos/glpi-project/glpi/issues/26721": "2026-12-14",
 "https://api.github.com/repos/glpi-project/glpi/issues/26733": "2026-12-15",
+"https://api.github.com/repos/glpi-project/glpi/issues/26752": "2026-12-16",
 "https://api.github.com/repos/glpi-project/plugin-ci-workflows/issues/53": "2026-01-06",
 "https://api.github.com/repos/glpi-project/plugin-ci-workflows/issues/55": "2026-05-13",
 "https://api.github.com/repos/glpi-project/plugin-ci-workflows/issues/56": "2026-05-15",
@@ -791,7 +790,6 @@
 "https://api.github.com/repos/pluginsGLPI/pdf/issues/81": "2026-07-31",
 "https://api.github.com/repos/pluginsGLPI/pdf/issues/84": "2026-08-19",
 "https://api.github.com/repos/pluginsGLPI/pdf/issues/97": "2026-10-05",
-"https://api.github.com/repos/pluginsGLPI/sccm/issues/166": "2025-12-15",
 "https://api.github.com/repos/pluginsGLPI/sccm/issues/170": "2026-05-19",
 "https://api.github.com/repos/pluginsGLPI/sccm/issues/176": "2026-05-25",
 "https://api.github.com/repos/pluginsGLPI/sccm/issues/177": "2026-05-25",
@@ -830,6 +828,7 @@
 "https://api.github.com/repos/pluginsGLPI/treeview/issues/142": "2026-10-23",
 "https://api.github.com/repos/pluginsGLPI/treeview/issues/148": "2026-11-13",
 "https://api.github.com/repos/pluginsGLPI/treeview/issues/158": "2026-12-04",
+"https://api.github.com/repos/pluginsGLPI/treeview/issues/161": "2026-12-16",
 "https://api.github.com/repos/pluginsGLPI/uninstall/issues/189": "2026-03-12",
 "https://api.github.com/repos/pluginsGLPI/uninstall/issues/195": "2026-03-13",
 "https://api.github.com/repos/pluginsGLPI/uninstall/issues/210": "2026-08-04",
@@ -848,5 +847,5 @@
 "https://api.github.com/repos/pluginsGLPI/useditemsexport/issues/156": "2026-10-23",
 "https://api.github.com/repos/pluginsGLPI/useditemsexport/issues/163": "2026-11-13"
 },
-"last_run": "2026-12-16T10:25:34"
+"last_run": "2026-12-17T03:40:53"
 }
