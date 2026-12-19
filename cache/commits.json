@@ -677,6 +677,12 @@
 "Shell": 68
 }
 },
+"https://api.github.com/repos/Rom1-B/private/commits/45f83b0c83bd2a9a7ffaba0d9446570607d1a182": {
+"date": "2026-12-18T15:20:02.000+01:00",
+"langs": {
+"JSON": 49
+}
+},
 "https://api.github.com/repos/Rom1-B/private/commits/493c63605a2a6eb151e195959127959b7eff2655": {
 "date": "2026-09-14T16:00:03.000+02:00",
 "langs": {
@@ -1811,6 +1817,12 @@
 "YAML": 103
 }
 },
+"https://api.github.com/repos/Rom1-B/solar-planner-scheduler/commits/996164e043e107e0cbd3b053c5064451dd46254b": {
+"date": "2026-12-18T21:02:34.000+01:00",
+"langs": {
+"JavaScript": 25
+}
+},
 "https://api.github.com/repos/Rom1-B/solar-planner-scheduler/commits/99db72fdef03d20be9895db3e3270bb95b58e9a8": {
 "date": "2026-09-11T10:31:47.000+02:00",
 "langs": {
@@ -1828,6 +1840,14 @@
 "langs": {
 "Markdown": 8,
 "Python": 27
+}
+},
+"https://api.github.com/repos/Rom1-B/solar-planner-scheduler/commits/9fd662e28bf81fa79a7657b22c32d6b19032c464": {
+"date": "2026-12-18T21:02:34.000+01:00",
+"langs": {
+"JSON": 1,
+"JavaScript": 33,
+"Python": 8
 }
 },
 "https://api.github.com/repos/Rom1-B/solar-planner-scheduler/commits/a82989b672239ec95fdf705e2282645c6f31e838": {
@@ -2528,12 +2548,6 @@
 "PHP": 115
 }
 },
-"https://api.github.com/repos/Thuridan/glpi-arbos/commits/fbe3bdfde3cc7c2c154784cc10326a8f42488e17": {
-"date": "2026-08-05T08:29:32.000+02:00",
-"langs": {
-"JavaScript": 11
-}
-},
 "https://api.github.com/repos/aprendizti094-glitch/glpi/commits/0227eec714096ec663157a267f77c09da7404699": {
 "date": "2026-08-13T11:38:58.000+02:00",
 "langs": {
@@ -2602,12 +2616,6 @@
 "date": "2026-08-12T10:18:45.000+02:00",
 "langs": {
 "PHP": 230
-}
-},
-"https://api.github.com/repos/aprendizti094-glitch/glpi/commits/fbe3bdfde3cc7c2c154784cc10326a8f42488e17": {
-"date": "2026-08-05T08:29:32.000+02:00",
-"langs": {
-"JavaScript": 11
 }
 },
 "https://api.github.com/repos/fkrmhf/glpi/commits/0227eec714096ec663157a267f77c09da7404699": {
@@ -2709,12 +2717,6 @@
 "date": "2026-09-15T14:12:53.000+02:00",
 "langs": {
 "PHP": 66
-}
-},
-"https://api.github.com/repos/fkrmhf/glpi/commits/fbe3bdfde3cc7c2c154784cc10326a8f42488e17": {
-"date": "2026-08-05T08:29:32.000+02:00",
-"langs": {
-"JavaScript": 11
 }
 },
 "https://api.github.com/repos/glpi-network/.github/commits/07963512613ca3992c99e95129cdff719f78e5c3": {
@@ -3780,6 +3782,13 @@
 "Markdown": 14
 }
 },
+"https://api.github.com/repos/glpi-network/stk/commits/1322aa2cb3d7becc290654eb3194a1023ced388a": {
+"date": "2026-12-18T07:59:33.000+01:00",
+"langs": {
+"Go": 7,
+"Markdown": 2
+}
+},
 "https://api.github.com/repos/glpi-network/stk/commits/164d0eef2c38e622f97b0f7a14ffeb5bb2d6331a": {
 "date": "2026-11-25T14:29:42.000+01:00",
 "langs": {
@@ -4644,6 +4653,14 @@
 "Markdown": 1
 }
 },
+"https://api.github.com/repos/glpi-network/teclibinventory/commits/97fc88ac429aef8c329fec237f4bba6182abf79c": {
+"date": "2026-12-18T12:53:34.000+01:00",
+"langs": {
+"JavaScript": 2,
+"Markdown": 6,
+"PHP": 40
+}
+},
 "https://api.github.com/repos/glpi-network/teclibinventory/commits/aa82df4bea644508dba1a765cb4d4225dadfa8b4": {
 "date": "2026-10-06T12:56:58.000+02:00",
 "langs": {
@@ -5211,12 +5228,6 @@
 "PHP": 115
 }
 },
-"https://api.github.com/repos/glpi-project/glpi/commits/fbe3bdfde3cc7c2c154784cc10326a8f42488e17": {
-"date": "2026-08-05T08:29:32.000+02:00",
-"langs": {
-"JavaScript": 11
-}
-},
 "https://api.github.com/repos/glpi-project/glpi/commits/fdd78557feee3a42c9cc4a17bc2d912ff47f0bab": {
 "date": "2026-12-02T14:11:56.000+01:00",
 "langs": {
@@ -5346,12 +5357,6 @@
 "date": "2026-08-12T10:18:45.000+02:00",
 "langs": {
 "PHP": 230
-}
-},
-"https://api.github.com/repos/hoangtuan123-it/glpi-custom/commits/fbe3bdfde3cc7c2c154784cc10326a8f42488e17": {
-"date": "2026-08-05T08:29:32.000+02:00",
-"langs": {
-"JavaScript": 11
 }
 },
 "https://api.github.com/repos/pluginsGLPI/.github/commits/0237a7f9a59b7497a25a332af8fe7cc13ed26582": {
@@ -6713,5 +6718,5 @@
 }
 }
 },
-"last_run": "2026-12-18T02:54:48"
+"last_run": "2026-12-19T02:51:13"
 }
