@@ -257,7 +257,6 @@
 "https://api.github.com/repos/glpi-network/semaphore/issues/6": "2026-08-19",
 "https://api.github.com/repos/glpi-network/semaphore/issues/7": "2026-10-08",
 "https://api.github.com/repos/glpi-network/services/issues/1156": "2026-05-22",
-"https://api.github.com/repos/glpi-network/splitcat/issues/26": "2025-12-19",
 "https://api.github.com/repos/glpi-network/splitcat/issues/28": "2026-04-02",
 "https://api.github.com/repos/glpi-network/splitcat/issues/29": "2026-04-03",
 "https://api.github.com/repos/glpi-network/splitcat/issues/30": "2026-04-03",
@@ -334,7 +333,6 @@
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/1066": "2026-11-27",
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/1072": "2026-12-07",
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/1073": "2026-12-07",
-"https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/858": "2025-12-19",
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/880": "2026-01-15",
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/979": "2026-07-10",
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/issues/980": "2026-07-10",
@@ -627,7 +625,6 @@
 "https://api.github.com/repos/pluginsGLPI/example/issues/129": "2026-08-19",
 "https://api.github.com/repos/pluginsGLPI/example/issues/146": "2026-10-23",
 "https://api.github.com/repos/pluginsGLPI/example/issues/147": "2026-12-10",
-"https://api.github.com/repos/pluginsGLPI/fields/issues/1109": "2025-12-19",
 "https://api.github.com/repos/pluginsGLPI/fields/issues/1111": "2025-12-22",
 "https://api.github.com/repos/pluginsGLPI/fields/issues/1116": "2026-01-09",
 "https://api.github.com/repos/pluginsGLPI/fields/issues/1130": "2026-02-12",
@@ -857,5 +854,5 @@
 "https://api.github.com/repos/pluginsGLPI/useditemsexport/issues/156": "2026-10-23",
 "https://api.github.com/repos/pluginsGLPI/useditemsexport/issues/163": "2026-11-13"
 },
-"last_run": "2026-12-20T02:34:21"
+"last_run": "2026-12-21T02:51:56"
 }
