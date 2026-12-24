@@ -122,10 +122,6 @@
 "date": "2026-08-07T08:00:01.000+02:00",
 "langs": {}
 },
-"https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/53d4afbfad085b41e6578f7e3d83e8a0c8e7271f": {
-"date": "2026-08-05T15:00:01.000+02:00",
-"langs": {}
-},
 "https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/5480daa7604de40e3a5d53300c4f679ef2a04369": {
 "date": "2026-10-08T08:00:01.000+02:00",
 "langs": {}
@@ -144,6 +140,10 @@
 },
 "https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/59641fd58630da831b22978b42e5c6c27d335d2c": {
 "date": "2026-08-17T15:00:01.000+02:00",
+"langs": {}
+},
+"https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/61370d4fd347ef28caf8f83bca4c16acf26ee78e": {
+"date": "2026-12-23T11:40:01.000+01:00",
 "langs": {}
 },
 "https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/73027a026f386081cce7c47ebdd5a681708ee599": {
@@ -270,10 +270,6 @@
 "date": "2026-12-09T11:30:01.000+01:00",
 "langs": {}
 },
-"https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/d2a61c7f01899565531d3ab7bc2bd0d85e6aba40": {
-"date": "2026-08-06T14:00:01.000+02:00",
-"langs": {}
-},
 "https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/d5261fb805d14587d0fc237704222dfd224470e5": {
 "date": "2026-11-02T15:30:01.000+01:00",
 "langs": {}
@@ -292,10 +288,6 @@
 },
 "https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/e05a44051dfb669be0bfd2a6d31ea220a789c44b": {
 "date": "2026-10-09T11:00:01.000+02:00",
-"langs": {}
-},
-"https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/e07e29c63139c4d591df38c11f05d3884d73ad81": {
-"date": "2026-08-06T10:00:01.000+02:00",
 "langs": {}
 },
 "https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/e18e1eb8f69a5ebf24417219650b787719442dfa": {
@@ -554,12 +546,6 @@
 "JSON": 6,
 "PHP": 52,
 "Shell": 14
-}
-},
-"https://api.github.com/repos/Rom1-B/private/commits/223bd36d33c3113001faa27c84b4d7e593084da0": {
-"date": "2026-08-05T15:30:14.000+02:00",
-"langs": {
-"Shell": 1
 }
 },
 "https://api.github.com/repos/Rom1-B/private/commits/228dc7af8f541942d9adcd8650a09f7471b7d1ed": {
@@ -1086,6 +1072,12 @@
 "date": "2026-11-03T14:16:13.000+01:00",
 "langs": {
 "Shell": 33
+}
+},
+"https://api.github.com/repos/Rom1-B/private/commits/dab316b8ccad9e53d6a7edcdc36a999aa0cd9a6d": {
+"date": "2026-12-23T15:20:02.000+01:00",
+"langs": {
+"JSON": 36
 }
 },
 "https://api.github.com/repos/Rom1-B/private/commits/e16c78dea74f7234c67291489bf588fea3724168": {
@@ -3818,13 +3810,6 @@
 "Markdown": 1
 }
 },
-"https://api.github.com/repos/glpi-network/stk/commits/1e7d27b321549bb3d224c10da517d61166ed1c94": {
-"date": "2026-08-06T10:09:38.000+02:00",
-"langs": {
-"Go": 113,
-"Markdown": 14
-}
-},
 "https://api.github.com/repos/glpi-network/stk/commits/1ec08bdb763e8ccb5c600a79c9bd4bfafa1ea547": {
 "date": "2026-12-08T10:54:39.000+01:00",
 "langs": {
@@ -3898,13 +3883,6 @@
 "date": "2026-11-27T16:11:17.000+01:00",
 "langs": {
 "JavaScript": 15,
-"Markdown": 1
-}
-},
-"https://api.github.com/repos/glpi-network/stk/commits/335aaec30bb52634ce75da4ad9d06ee6797be61b": {
-"date": "2026-08-05T15:03:33.000+02:00",
-"langs": {
-"Go": 1,
 "Markdown": 1
 }
 },
@@ -4842,6 +4820,12 @@
 "Markdown": 3
 }
 },
+"https://api.github.com/repos/glpi-project/glpi-project.github.io/commits/405ddfb078e59cc222576b9c95c1ca5bb91dcf13": {
+"date": "2026-12-23T00:29:40.000Z",
+"langs": {
+"Markdown": 2
+}
+},
 "https://api.github.com/repos/glpi-project/glpi-project.github.io/commits/4b71a01883d99f6dd47aba33c99947a67b5162a4": {
 "date": "2026-08-08T00:34:18.000Z",
 "langs": {
@@ -4914,8 +4898,20 @@
 "Markdown": 2
 }
 },
+"https://api.github.com/repos/glpi-project/glpi-project.github.io/commits/a6aef3b1b5ed4bb990c56e9c42bedbbde7be2c5a": {
+"date": "2026-12-23T00:34:30.000Z",
+"langs": {
+"Markdown": 3
+}
+},
 "https://api.github.com/repos/glpi-project/glpi-project.github.io/commits/ae71d19087ab8c4e0b270c2fbb1f99e4b47ee464": {
 "date": "2026-12-23T00:34:30.000Z",
+"langs": {
+"Markdown": 3
+}
+},
+"https://api.github.com/repos/glpi-project/glpi-project.github.io/commits/c4e9c9c599e4c2b900787712e3120566fd6b15f6": {
+"date": "2026-12-24T00:30:23.000Z",
 "langs": {
 "Markdown": 3
 }
@@ -5069,6 +5065,13 @@
 "langs": {
 "JavaScript": 90,
 "SCSS": 26
+}
+},
+"https://api.github.com/repos/glpi-project/glpi/commits/77d7ecba2a8b39cdca19f2b54011ef36a7b39988": {
+"date": "2026-12-23T14:33:52.000+01:00",
+"langs": {
+"PHP": 109,
+"TypeScript": 98
 }
 },
 "https://api.github.com/repos/glpi-project/glpi/commits/8062f6d07119dfa70734a1863673a93500f19db4": {
@@ -6716,5 +6719,5 @@
 }
 }
 },
-"last_run": "2026-12-23T03:48:05"
+"last_run": "2026-12-24T03:51:46"
 }
