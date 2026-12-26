@@ -730,7 +730,6 @@
 "https://api.github.com/repos/pluginsGLPI/metabase/issues/183": "2026-12-14",
 "https://api.github.com/repos/pluginsGLPI/moreoptions/issues/54": "2026-11-13",
 "https://api.github.com/repos/pluginsGLPI/moreoptions/issues/62": "2026-12-03",
-"https://api.github.com/repos/pluginsGLPI/mreporting/issues/335": "2025-12-24",
 "https://api.github.com/repos/pluginsGLPI/mreporting/issues/338": "2026-01-08",
 "https://api.github.com/repos/pluginsGLPI/mreporting/issues/343": "2026-02-05",
 "https://api.github.com/repos/pluginsGLPI/mreporting/issues/358": "2026-05-12",
@@ -771,7 +770,6 @@
 "https://api.github.com/repos/pluginsGLPI/oauthimap/issues/176": "2026-10-30",
 "https://api.github.com/repos/pluginsGLPI/oauthimap/issues/177": "2026-10-30",
 "https://api.github.com/repos/pluginsGLPI/oauthimap/issues/183": "2026-11-13",
-"https://api.github.com/repos/pluginsGLPI/order/issues/531": "2025-12-24",
 "https://api.github.com/repos/pluginsGLPI/order/issues/534": "2026-01-08",
 "https://api.github.com/repos/pluginsGLPI/order/issues/544": "2026-02-04",
 "https://api.github.com/repos/pluginsGLPI/order/issues/552": "2026-02-23",
@@ -859,5 +857,5 @@
 "https://api.github.com/repos/pluginsGLPI/useditemsexport/issues/156": "2026-10-23",
 "https://api.github.com/repos/pluginsGLPI/useditemsexport/issues/163": "2026-11-13"
 },
-"last_run": "2026-12-25T03:37:02"
+"last_run": "2026-12-26T03:34:17"
 }
