@@ -118,10 +118,6 @@
 "date": "2026-08-24T10:00:02.000+02:00",
 "langs": {}
 },
-"https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/48ca0e029a54794a5b5705cf423cabc3239562dc": {
-"date": "2026-08-07T08:00:01.000+02:00",
-"langs": {}
-},
 "https://api.github.com/repos/Rom1-B/GLPI_Patch/commits/5480daa7604de40e3a5d53300c4f679ef2a04369": {
 "date": "2026-10-08T08:00:01.000+02:00",
 "langs": {}
@@ -470,6 +466,22 @@
 "Python": 22
 }
 },
+"https://api.github.com/repos/Rom1-B/ma-indesradios/commits/8d10b5e77f896a06dc57ac6e3b324d32b986a19c": {
+"date": "2026-12-27T10:43:01.000+01:00",
+"langs": {
+"JSON": 108,
+"Markdown": 91,
+"Python": 1092,
+"Shell": 7,
+"YAML": 246
+}
+},
+"https://api.github.com/repos/Rom1-B/ma-indesradios/commits/92c8eb165779a30467530fc231bfd495d95c61b2": {
+"date": "2026-12-27T11:05:02.000+01:00",
+"langs": {
+"JSON": 5
+}
+},
 "https://api.github.com/repos/Rom1-B/private/commits/019180e26c316ba22257da1f45763f70e957855a": {
 "date": "2026-09-21T21:48:07.000+02:00",
 "langs": {
@@ -718,6 +730,12 @@
 "JSON": 4
 }
 },
+"https://api.github.com/repos/Rom1-B/private/commits/4f50ef22af62f3b7649618fbbc0324ab815b712a": {
+"date": "2026-12-27T20:22:15.000+01:00",
+"langs": {
+"Python": 191
+}
+},
 "https://api.github.com/repos/Rom1-B/private/commits/508cc8dfcbaaaf384782bfec0f4b4ef83eff242f": {
 "date": "2026-09-23T16:00:06.000+02:00",
 "langs": {}
@@ -858,6 +876,12 @@
 "YAML": 8
 }
 },
+"https://api.github.com/repos/Rom1-B/private/commits/84714f16edce82185c708dc2352c5237ebabd906": {
+"date": "2026-12-27T20:27:24.000+01:00",
+"langs": {
+"PHP": 1
+}
+},
 "https://api.github.com/repos/Rom1-B/private/commits/84771dfde343f47f21ade9db4a7acf95edbee7c6": {
 "date": "2026-08-12T16:00:03.000+02:00",
 "langs": {
@@ -875,12 +899,6 @@
 "date": "2026-10-23T10:51:12.000+02:00",
 "langs": {
 "JSON": 5
-}
-},
-"https://api.github.com/repos/Rom1-B/private/commits/88aea1167e7daad31f4490e58a35c383f932b588": {
-"date": "2026-08-06T16:00:04.000+02:00",
-"langs": {
-"Shell": 53
 }
 },
 "https://api.github.com/repos/Rom1-B/private/commits/8b86f14f7b299ee1f334b9997366ddddb6ffd45a": {
@@ -1078,6 +1096,12 @@
 "date": "2026-12-23T15:20:02.000+01:00",
 "langs": {
 "JSON": 36
+}
+},
+"https://api.github.com/repos/Rom1-B/private/commits/dd84436cbb6722eb4b93c1c9deef91ec8b75047b": {
+"date": "2026-12-27T20:44:01.000+01:00",
+"langs": {
+"PHP": 32
 }
 },
 "https://api.github.com/repos/Rom1-B/private/commits/e16c78dea74f7234c67291489bf588fea3724168": {
@@ -1652,6 +1676,10 @@
 "langs": {
 "Python": 40
 }
+},
+"https://api.github.com/repos/Rom1-B/solar-planner-scheduler/commits/76591da15c71f20006e906d53b61db63726bd22f": {
+"date": "2026-12-27T20:13:33.000+01:00",
+"langs": {}
 },
 "https://api.github.com/repos/Rom1-B/solar-planner-scheduler/commits/76900021b90e25c2ac4c66fcda94a3bf0d37347c": {
 "date": "2026-11-28T17:23:45.000+01:00",
@@ -4773,27 +4801,6 @@
 "PHP": 148
 }
 },
-"https://api.github.com/repos/glpi-project/glpi-inventory-plugin/commits/4442a8995b7b3d9db4795dda30b268c79d5e8555": {
-"date": "2026-08-06T15:58:00.000+02:00",
-"langs": {
-"Markdown": 2,
-"PHP": 8
-}
-},
-"https://api.github.com/repos/glpi-project/glpi-inventory-plugin/commits/5b6f94df5afefbf8d2b7f729003de5e09a1a1f98": {
-"date": "2026-08-06T15:39:47.000+02:00",
-"langs": {
-"Markdown": 1,
-"PHP": 49
-}
-},
-"https://api.github.com/repos/glpi-project/glpi-inventory-plugin/commits/735a865828a0032ce60901800e050ca33569a8c4": {
-"date": "2026-08-06T17:45:45.000+02:00",
-"langs": {
-"Markdown": 1,
-"PHP": 15
-}
-},
 "https://api.github.com/repos/glpi-project/glpi-inventory-plugin/commits/aac8fa3ca104e238df98d2480ee071661df99f62": {
 "date": "2026-11-09T15:33:04.000+01:00",
 "langs": {
@@ -5794,13 +5801,6 @@
 "PHP": 87
 }
 },
-"https://api.github.com/repos/pluginsGLPI/datainjection/commits/f3092ce48eb9ac977e1902203e4f0907e2ea00b0": {
-"date": "2026-08-07T10:26:19.000+02:00",
-"langs": {
-"Markdown": 6,
-"PHP": 25
-}
-},
 "https://api.github.com/repos/pluginsGLPI/deploy/commits/00b0aeebe7540754b631b43b021810fb30e96f38": {
 "date": "2026-10-26T15:40:45.000+01:00",
 "langs": {
@@ -6719,5 +6719,5 @@
 }
 }
 },
-"last_run": "2026-12-27T03:01:59"
+"last_run": "2026-12-28T03:36:51"
 }
