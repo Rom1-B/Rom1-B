@@ -3585,13 +3585,6 @@
 "PHP": 40
 }
 },
-"https://api.github.com/repos/glpi-network/scim/commits/4d714cc32f26ae9199e7a27b9a7331d6c6f3271f": {
-"date": "2026-08-07T12:12:44.000+02:00",
-"langs": {
-"Markdown": 1,
-"PHP": 1
-}
-},
 "https://api.github.com/repos/glpi-network/scim/commits/b4add3826848bee4ce866b56d139745ccabf8be1": {
 "date": "2026-08-28T08:28:44.000+02:00",
 "langs": {
@@ -4952,6 +4945,12 @@
 },
 "https://api.github.com/repos/glpi-project/glpi-project.github.io/commits/cf6b24b233feb2209773c566172b3cf3b3608445": {
 "date": "2026-12-17T00:33:56.000Z",
+"langs": {
+"Markdown": 3
+}
+},
+"https://api.github.com/repos/glpi-project/glpi-project.github.io/commits/d5d8a0ca234aa4409bee937c8d4fb74605b9d41b": {
+"date": "2026-12-30T00:34:43.000Z",
 "langs": {
 "Markdown": 3
 }
@@ -6722,5 +6721,5 @@
 }
 }
 },
-"last_run": "2026-12-31T04:00:12"
+"last_run": "2027-01-01T04:17:31"
 }
